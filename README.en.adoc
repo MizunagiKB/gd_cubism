@@ -87,16 +87,27 @@ GDCubism, when linked with dependent external libraries, results in licenses wit
 If you are considering distributing or selling a product incorporating GDCubism, please check the licenses listed on the following page.
 ====
 
+
+[IMPORTANT]
+====
+
+* Use of the Live2D Cubism SDK is subject to the terms and conditions of the license agreement provided by Live2D Inc. You must review and accept this agreement before using the SDK. This requirement also applies when using prebuilt GDCubism binaries distributed from version 0.9.2 onward.
+
+* GDCubism does not include Cubism Core. To enable Cubism functionality, you must obtain the official Cubism SDK for Native from Live2D after accepting the applicable license agreement, and install the bundled Cubism Core library separately.
+
+====
+
+
 ifdef::env-github,env-vscode[]
 * link:https://mizunagikb.github.io/gd_cubism/gd_cubism/0.6/en/license.html[License]
 
 
-== ビルド方法
+== How to build
 
 * link:https://mizunagikb.github.io/gd_cubism/gd_cubism/0.6/en/build.html[Build]
 
 
-== 使用方法
+== Usage
 
 * link:https://mizunagikb.github.io/gd_cubism/gd_cubism/0.6/en/usage.html[Usage]
 endif::env-github,env-vscode[]
@@ -116,7 +127,7 @@ ifndef::env-github,env-vscode[]
 endif::env-github,env-vscode[]
 
 
-== Ralated link
+== Related link
 
 * Live2D
 ** link:https://www.live2d.com/[Live2D Cubism]

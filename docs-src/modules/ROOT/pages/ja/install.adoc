@@ -1,0 +1,54 @@
+= Install
+:encoding: utf-8
+:lang: ja
+:author: MizunagiKB <mizukb@live.jp>
+:copyright: 2023 MizunagiKB
+:doctype: book
+:source-highlighter: highlight.js
+:icons: font
+:experimental:
+:stylesdir: ./res/theme/css
+:stylesheet: mizunagi-works.css
+ifdef::env-github,env-vscode[]
+:adocsuffix: .adoc
+endif::env-github,env-vscode[]
+ifndef::env-github,env-vscode[]
+:adocsuffix: .html
+endif::env-github,env-vscode[]
+
+
+xref:ja/install.adoc[Japanese] / xref:en/install.adoc[English]
+
+
+== GDCubismの導入方法
+
+GDCubismは0.9.2からビルド済みのバージョンが利用できるようになりました。機能そのものは自分でビルドするものと全く同じです。
+
+導入方法は一般的なGodot EngineのGDExtensionsと同じですが、別途Live2D社のウェブサイトで入手出来るLive2D Cubism SDK for Nativeを入手して同梱されているDLLの配置が必要です。
+
+
+=== 導入方法の例
+
+. https://github.com/MizunagiKB/gd_cubism/releases[Release] のページから、対象のバージョンのAssetsにある gdcubism_v0.9.2.zip をダウンロードします。
+. zipファイル内にあるaddonsフォルダの中身をあなたのGodot Engineプロジェクトのaddonsフォルダにコピーします。
+. https://www.live2d.com/sdk/download/native/[Live2D Cubism SDK for Native のダウンロードページ]で使用許諾契約書を確認し、同意してから Cubism SDK for Native をダウンロードします。契約の内容は xref:ja/license.adoc[] を参照してください。
+. zipファイル内にあるCore/dll以下に保存されているファイルを取り出し、以下の説明を参考にして配置してください。
++
+
+[cols="1,5",frame=none,grid=none]
+|===
+>|Windows
+|*コピー元* Core/dll/windows/x86_64/Live2DCubismCore.dll +
+*コピー先* res://addons/gd_cubism/bin/windows/x86_64
+
+>|macOS
+|*コピー元* Core/dll/macos/libLive2DCubismCore.dylib +
+*コピー先* res://addons/gd_cubism/bin/macos
+
+>|Linux
+|*コピー元* Core/dll/linux/x86_64/libLive2DCubismCore.so +
+*コピー先* res://addons/gd_cubism/bin/linux/x86_64
+|===
+
+. Godot Engineが起動している場合は再起動をしてください。
+

@@ -32,7 +32,7 @@ Live2D Editorで作成されたファイルをを動かすためのライブラ�
 Live2D Cubism NativeFramework::
 SDKを使いやすくするためのライブラリです。
 
-そのため利用者の方がビルドを行う過程において、以下の内容を守る必要があります。
+そのため、ソースコードからビルドする場合、および 0.9.2 以降に配布するビルド済みバイナリを使用する場合のいずれにおいても、利用者は以下の使用許諾契約書を確認し、これに同意する必要があります。
 
 * link:https://www.live2d.com/eula/live2d-open-software-license-agreement_en.html[Live2D Open Software License Agreement]
 * link:https://www.live2d.com/eula/live2d-open-software-license-agreement_jp.html[Live2D Open Software 使用許諾契約書]
@@ -47,8 +47,9 @@ SDKを使いやすくするためのライブラリです。
 
 [IMPORTANT]
 ====
-GDCubismのリポジトリで公開されている部分のみがGDCubismのライセンス適用範囲となります。
-ビルドするとLive2D社のライブラリとリンクされたバイナリとなる点にご注意ください。
+GDCubism のリポジトリで公開されている部分のみが、GDCubism のライセンスの適用範囲となります。
+
+0.9.2 以降に配布するビルド済みバイナリには、Cubism Native Framework が含まれます。Cubism Core は含まれません。Cubism Core を使用するには、Live2D 社の使用許諾契約書を確認し、これに同意したうえで、公式のダウンロードページから Cubism SDK for Native を入手し、同梱されている Core ライブラリを所定の位置へ配置してください。
 ====
 
 

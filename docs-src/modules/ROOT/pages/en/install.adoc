@@ -1,0 +1,55 @@
+= Install
+:encoding: utf-8
+:lang: en
+:author: MizunagiKB <mizukb@live.jp>
+:copyright: 2026 MizunagiKB
+:doctype: book
+:source-highlighter: highlight.js
+:icons: font
+:experimental:
+:stylesdir: ./res/theme/css
+:stylesheet: mizunagi-works.css
+ifdef::env-github,env-vscode[]
+:adocsuffix: .adoc
+endif::env-github,env-vscode[]
+ifndef::env-github,env-vscode[]
+:adocsuffix: .html
+endif::env-github,env-vscode[]
+
+
+xref:ja/install.adoc[Japanese] / xref:en/install.adoc[English]
+
+
+== Installing GDCubism
+
+Prebuilt distributions of GDCubism have been available since version 0.9.2. These distributions provide the same functionality as versions built from source.
+
+The installation procedure is essentially the same as that used for standard Godot Engine GDExtensions. However, you must also obtain the Live2D Cubism SDK for Native from the Live2D website and place the required runtime library files in the appropriate directory.
+
+
+=== Installation Example
+
+. Download `gdcubism_v0.9.2.zip` from the Assets section of the corresponding release on the https://github.com/MizunagiKB/gd_cubism/releases[Releases] page.
+. Extract the archive and copy the contents of the `addons` directory into the `addons` directory of your Godot Engine project.
+. Open the https://www.live2d.com/sdk/download/native/[Cubism SDK for Native download page], review and accept the license agreements, and then download the SDK. See xref:en/license.adoc[] for the agreements.
+. Extract the library file located under `Core/dll` and place it according to the instructions below.
++
+
+[cols="1,5",frame=none,grid=none]
+|===
+
+|Windows
+|*Source:* `Core/dll/windows/x86_64/Live2DCubismCore.dll` +
+*Destination:* `res://addons/gd_cubism/bin/windows/x86_64`
+
+|macOS
+|*Source:* `Core/dll/macos/libLive2DCubismCore.dylib` +
+*Destination:* `res://addons/gd_cubism/bin/macos`
+
+|Linux
+|*Source:* `Core/dll/linux/x86_64/libLive2DCubismCore.so` +
+*Destination:* `res://addons/gd_cubism/bin/linux/x86_64`
+
+|===
+
+. If Godot Engine is currently running, restart it to complete the installation.

@@ -53,6 +53,7 @@ a|
 a|
 * x86_64
 * arm64
+* universal
 
 >|Linux
 a|
@@ -81,7 +82,12 @@ GDCubism を組み込んでの配布や販売を考えている場合は以下�
 * xref:ja/license.adoc[]
 
 
-== ビルド方法
+== 導入方法
+=== ビルド済みバイナリのインストール
+
+* xref:ja/install.adoc[]
+
+=== ソースからビルド
 
 * xref:ja/build.adoc[]
 
@@ -90,6 +96,11 @@ GDCubism を組み込んでの配布や販売を考えている場合は以下�
 
 * xref:ja/usage.adoc[]
 
+
+== 付録
+
+* xref:ja/appendix/beta_features.adoc[β機能]
+* xref:ja/appendix/motion.adoc[]
 
 == 関連情報
 
