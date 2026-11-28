@@ -1,0 +1,36 @@
+= Beta features
+:encoding: utf-8
+:lang: ja
+:author: MizunagiKB <mizukb@live.jp>
+:copyright: 2023 MizunagiKB
+:doctype: book
+:source-highlighter: highlight.js
+:icons: font
+:experimental:
+:stylesdir: ./res/theme/css
+:stylesheet: mizunagi-works.css
+ifdef::env-github,env-vscode[]
+:adocsuffix: .adoc
+endif::env-github,env-vscode[]
+ifndef::env-github,env-vscode[]
+:adocsuffix: .html
+endif::env-github,env-vscode[]
+
+
+xref:ja/appendix/beta_features.adoc[Japanese] / xref:en/appendix/beta_features.adoc[English]
+
+
+== AnimationPlayerへの読み込み機能
+
+[NOTE]
+====
+この機能は、 https://github.com/MizunagiKB/gd_cubism/pull/136/[Model Importer #136] の実装を部分的におこなったものです。
+====
+
+この実装の目的は、現在 Cubism NativeFramework で行なっているアニメーションを Godot Engine の Animation Player から行える様にすることです。
+
+Cubism NativeFramework 内で行なっている事は単純なアニメーションではないため、アニメーションカーブを再現しても同じ挙動にならない可能性があります。
+
+それでもモーションを AnimationPlayer に持っていく事により、 Godot Engine のリソースとしてアニメーションを取り扱える様になるのは、アニメーションのブレンドを Godot Engine から行える様になるなど大きなメリットがあると考えています。
+
+現状ドキュメントや使い方は用意されていませんが、上記の理由から実験的な機能としていくつか組み込まれる可能性があります。

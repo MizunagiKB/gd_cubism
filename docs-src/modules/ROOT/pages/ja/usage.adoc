@@ -147,7 +147,7 @@ _demo_ フォルダには、サンプルとして以下のものが収められ�
 
 === 関連ドキュメント
 
-* xref:ja/custom/motion.adoc[]
+* xref:ja/appendix/motion.adoc[]
 
 
 === デモの説明

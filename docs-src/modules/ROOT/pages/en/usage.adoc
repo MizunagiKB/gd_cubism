@@ -149,7 +149,7 @@ If you want to try with your own model, please place the output referring to the
 
 === Related Documentation
 
-* xref:en/custom/motion.adoc[]
+* xref:en/appendix/motion.adoc[]
 
 
 === Description of the Demo

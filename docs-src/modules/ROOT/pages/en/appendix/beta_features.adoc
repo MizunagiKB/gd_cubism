@@ -1,0 +1,37 @@
+= Beta features
+:encoding: utf-8
+:lang: en
+:author: MizunagiKB <mizukb@live.jp>
+:copyright: 2026 MizunagiKB
+:doctype: book
+:source-highlighter: highlight.js
+:icons: font
+:experimental:
+:stylesdir: ./res/theme/css
+:stylesheet: mizunagi-works.css
+ifdef::env-github,env-vscode[]
+:adocsuffix: .adoc
+endif::env-github,env-vscode[]
+ifndef::env-github,env-vscode[]
+:adocsuffix: .html
+endif::env-github,env-vscode[]
+
+
+xref:ja/appendix/beta_features.adoc[Japanese] / xref:en/appendix/beta_features.adoc[English]
+
+
+== Importing Motions into AnimationPlayer
+
+[NOTE]
+====
+This feature is a partial implementation of the functionality proposed in
+https://github.com/MizunagiKB/gd_cubism/pull/136/[Model Importer #136].
+====
+
+The purpose of this feature is to enable animations that are currently processed by the Cubism Native Framework to be handled through Godot Engine's AnimationPlayer.
+
+Because the Cubism Native Framework performs more than simple parameter interpolation, reproducing animation curves within AnimationPlayer may not always produce behavior identical to the original implementation.
+
+Despite these limitations, importing motions into AnimationPlayer provides several significant advantages. In particular, it allows animations to be treated as native Godot Engine resources, making it possible to leverage Godot's built-in animation workflow, including animation blending and integration with existing AnimationPlayer-based systems.
+
+At present, no official documentation or usage guide is available for this feature. However, for the reasons described above, experimental support for AnimationPlayer integration may continue to be expanded in future releases.

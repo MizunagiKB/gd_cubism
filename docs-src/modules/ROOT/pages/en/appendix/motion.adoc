@@ -17,7 +17,7 @@ ifndef::env-github,env-vscode[]
 endif::env-github,env-vscode[]
 
 
-xref:ja/custom/animation.adoc[Japanese] / xref:en/custom/animation.adoc[English]
+xref:ja/appendix/motion.adoc[Japanese] / xref:en/appendix/motion.adoc[English]
 
 
 [NOTE]
