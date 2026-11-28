@@ -1,6 +1,6 @@
 = Custom Animation
 :encoding: utf-8
-:lang: en
+:lang: ja
 :author: MizunagiKB <mizukb@live.jp>
 :copyright: 2024 MizunagiKB
 :doctype: book
@@ -17,7 +17,7 @@ ifndef::env-github,env-vscode[]
 endif::env-github,env-vscode[]
 
 
-xref:ja/custom/animation.adoc[Japanese] / xref:en/custom/animation.adoc[English]
+xref:ja/custom/motion.adoc[Japanese] / xref:en/custom/motion.adoc[English]
 
 
 [NOTE]
