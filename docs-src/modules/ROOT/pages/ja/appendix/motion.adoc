@@ -1,6 +1,6 @@
 = Custom Animation
 :encoding: utf-8
-:lang: en
+:lang: ja
 :author: MizunagiKB <mizukb@live.jp>
 :copyright: 2024 MizunagiKB
 :doctype: book
@@ -17,7 +17,7 @@ ifndef::env-github,env-vscode[]
 endif::env-github,env-vscode[]
 
 
-xref:ja/custom/animation.adoc[Japanese] / xref:en/custom/animation.adoc[English]
+xref:ja/appendix/motion.adoc[Japanese] / xref:en/appendix/motion.adoc[English]
 
 
 [NOTE]
@@ -28,15 +28,14 @@ xref:ja/custom/animation.adoc[Japanese] / xref:en/custom/animation.adoc[English]
 
 == はじめに
 
-GDCubism は Godot Engine 上で Live2D モデルを再生する事を簡単に目的に開発されています。
+GDCubism は Godot Engine 上で Live2D モデルを再生する事を目的に開発されています。
 
-SubViewport経由で描画を行なっているため、モデル表示までは少し手間ですが、一旦表示まで行えば Godot Editor 上から簡単に確認できる様にしています。
+簡単に表示が行えることを目的にしているため、より細かい制御を行いたいという要望には対応しづらいものになっています。
+対応しづらいものの一例としては、モーションの再生をさせつつ一部のパラメータのみを変更したいといった場合です。
 
-簡単に表示が行える一方で、より細かい制御を行いたい場合にどうすれば良いのかというのがややわかりづらいものになっています。例えば、モーションの再生をさせつつ一部のパラメータのみを変更したいといった場合です。
+その様な操作は GDScript を使用する事で実現できるとはいえ、現状ソースコードを読み込まないと判りません。
 
-その様な操作は GDScript を使用する事で実現できるのですが、現状ソースコードを読む事でしか気がつけません。
-
-そのため、資料としてこのドキュメントを執筆しました。
+そのため、参考資料としてこのドキュメントを執筆しました。
 
 
 === 処理の流れについて

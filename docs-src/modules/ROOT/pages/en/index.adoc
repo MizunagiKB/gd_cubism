@@ -81,18 +81,30 @@ If you are considering distributing or selling a product incorporating GDCubism,
 
 * xref:en/license.adoc[]
 
+== Installation
 
-== How to build
+=== Installing a Prebuilt Binary
+
+* xref:en/install.adoc[]
+
+
+=== How to build
 
 * xref:en/build.adoc[]
 
 
-== Usage
+=== Usage
 
 * xref:en/usage.adoc[]
 
 
-== Ralated link
+== Appendix
+
+* xref:en/appendix/beta_features.adoc[β features]
+* xref:en/appendix/motion.adoc[]
+
+
+== Related link
 
 * link:https://www.live2d.com/[Live2D Cubism]
 * link:https://www.live2d.com/download/cubism-sdk/[Live2D Cubism SDK]
