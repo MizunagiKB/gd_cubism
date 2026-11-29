@@ -1,6 +1,6 @@
 = Cubism for Godot Engine
 :encoding: utf-8
-:lang: en
+:lang: ja
 :author: MizunagiKB <mizukb@live.jp>
 :copyright: 2023 MizunagiKB
 :doctype: book
