@@ -3,7 +3,6 @@
 #ifndef GD_CUBISM_REGISTER_TYPES_H
 #define GD_CUBISM_REGISTER_TYPES_H
 
-
 // ----------------------------------------------------------------- include(s)
 // ------------------------------------------------------------------ define(s)
 // --------------------------------------------------------------- namespace(s)
@@ -14,9 +13,7 @@
 // ------------------------------------------------------------------- class(s)
 // ------------------------------------------------------------------ method(s)
 
-
 void initialize_gd_cubism_module(godot::ModuleInitializationLevel p_level);
 void uninitialize_gd_cubism_module(godot::ModuleInitializationLevel p_level);
-
 
 #endif // GD_CUBISM_REGISTER_TYPES_H

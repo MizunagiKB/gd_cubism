@@ -6,20 +6,17 @@
 #include <gd_cubism.hpp>
 
 #ifdef WINDOWS_ENABLED
-#include <stdio.h>
 #include <stdarg.h>
+#include <stdio.h>
 #endif // WINDOWS_ENABLED
-#include <string>
-
+#include <CubismFramework.hpp>
 #include <godot_cpp/core/class_db.hpp>
 
-#include <CubismFramework.hpp>
-
+#include <string>
 
 // ------------------------------------------------------------------ define(s)
 // --------------------------------------------------------------- namespace(s)
 using namespace godot;
-
 
 // -------------------------------------------------------------------- enum(s)
 // ------------------------------------------------------------------- const(s)
@@ -27,23 +24,21 @@ using namespace godot;
 // ----------------------------------------------------------- class:forward(s)
 // ------------------------------------------------------------------- class(s)
 // ------------------------------------------------------------------ method(s)
-void PrintLog(const Csm::csmChar* format, ...) {
-    #ifdef DEBUG_ENABLED
-    va_list args;
-    Csm::csmChar buf[MAX_PRINTLOG_LENGTH];
-    va_start(args, format);
-    vsnprintf(buf, sizeof(buf), format, args);
-    WARN_PRINT(buf);
-    va_end(args);
-    #endif // DEBUG_ENABLED
+void PrintLog(const Csm::csmChar *format, ...) {
+#ifdef DEBUG_ENABLED
+	va_list args;
+	Csm::csmChar buf[MAX_PRINTLOG_LENGTH];
+	va_start(args, format);
+	vsnprintf(buf, sizeof(buf), format, args);
+	WARN_PRINT(buf);
+	va_end(args);
+#endif // DEBUG_ENABLED
 }
 
-
-void PrintMessage(const Csm::csmChar* message) {
-    #ifdef DEBUG_ENABLED
-    PrintLog("%s", message);
-    #endif // DEBUG_ENABLED
+void PrintMessage(const Csm::csmChar *message) {
+#ifdef DEBUG_ENABLED
+	PrintLog("%s", message);
+#endif // DEBUG_ENABLED
 }
-
 
 #endif // INTERNAL_CUBISM_PRINT

@@ -3,23 +3,18 @@
 #ifndef GD_CUBISM_USER_MODEL_H
 #define GD_CUBISM_USER_MODEL_H
 
-
 // ----------------------------------------------------------------- include(s)
-#include <gd_cubism.hpp>
-
-#include <godot_cpp/classes/canvas_group.hpp>
-#include <godot_cpp/classes/engine.hpp>
-#include <godot_cpp/classes/shader.hpp>
-#include <godot_cpp/classes/node2d.hpp>
-
 #include <CubismFramework.hpp>
 #include <Math/CubismVector2.hpp>
 #include <Motion/ACubismMotion.hpp>
 #include <Motion/CubismMotionQueueEntry.hpp>
-
+#include <gd_cubism.hpp>
 #include <gd_cubism_effect.hpp>
 #include <gd_cubism_motion_entry.hpp>
-
+#include <godot_cpp/classes/canvas_group.hpp>
+#include <godot_cpp/classes/engine.hpp>
+#include <godot_cpp/classes/node2d.hpp>
+#include <godot_cpp/classes/shader.hpp>
 
 // ------------------------------------------------------------------ define(s)
 // --------------------------------------------------------------- namespace(s)
@@ -30,224 +25,217 @@
 class InternalCubismUserModel;
 class GDCubismEffect;
 
-
 // ------------------------------------------------------------------- class(s)
 struct anim_expression {
 public:
-    String expression_id;
+	String expression_id;
 
 public:
-    anim_expression() {}
-    anim_expression(const Csm::csmChar* c_expression_id)
-        : expression_id(String(c_expression_id)) {}
+	anim_expression() {}
+	anim_expression(const Csm::csmChar *c_expression_id) : expression_id(String(c_expression_id)) {}
 
-    String to_string() const {
-        return String(this->expression_id);
-    }
+	String to_string() const {
+		return String(this->expression_id);
+	}
 };
-
 
 class anim_motion {
 public:
-    String group;
-    int32_t no;
+	String group;
+	int32_t no;
 
 public:
-    anim_motion() {}
-    anim_motion(const Csm::csmChar* c_group, const int32_t c_no)
-        : group(String(c_group))
-        , no(c_no) {}
+	anim_motion() {}
+	anim_motion(const Csm::csmChar *c_group, const int32_t c_no) : group(String(c_group)), no(c_no) {}
 
-    String to_string() const {
-        Array ary;
-        ary.append(this->group);
-        ary.append(this->no);
+	String to_string() const {
+		Array ary;
+		ary.append(this->group);
+		ary.append(this->no);
 
-        return String("{0}_{1}").format(ary);
-    }
+		return String("{0}_{1}").format(ary);
+	}
 };
 
-
 class GDCubismUserModel : public Node2D {
-    GDCLASS(GDCubismUserModel, Node2D);
+	GDCLASS(GDCubismUserModel, Node2D);
 
 public:
-    GDCubismUserModel();
-    ~GDCubismUserModel();
+	GDCubismUserModel();
+	~GDCubismUserModel();
 
 public:
-    enum moc3FileFormatVersion {
-        CSM_MOC_VERSION_UNKNOWN = Live2D::Cubism::Core::csmMocVersion_Unknown,
-        CSM_MOC_VERSION_30 = Live2D::Cubism::Core::csmMocVersion_30,
-        CSM_MOC_VERSION_33 = Live2D::Cubism::Core::csmMocVersion_33,
-        CSM_MOC_VERSION_40 = Live2D::Cubism::Core::csmMocVersion_40,
-        CSM_MOC_VERSION_42 = Live2D::Cubism::Core::csmMocVersion_42,
-        CSM_MOC_VERSION_50 = Live2D::Cubism::Core::csmMocVersion_50
-    };
+	enum moc3FileFormatVersion {
+		CSM_MOC_VERSION_UNKNOWN = Live2D::Cubism::Core::csmMocVersion_Unknown,
+		CSM_MOC_VERSION_30 = Live2D::Cubism::Core::csmMocVersion_30,
+		CSM_MOC_VERSION_33 = Live2D::Cubism::Core::csmMocVersion_33,
+		CSM_MOC_VERSION_40 = Live2D::Cubism::Core::csmMocVersion_40,
+		CSM_MOC_VERSION_42 = Live2D::Cubism::Core::csmMocVersion_42,
+		CSM_MOC_VERSION_50 = Live2D::Cubism::Core::csmMocVersion_50
+	};
 
-    enum Priority {
-        PRIORITY_NONE = 0,
-        PRIORITY_IDLE = 1,
-        PRIORITY_NORMAL = 2,
-        PRIORITY_FORCE = 3
-    };
+	enum Priority {
+		PRIORITY_NONE = 0,
+		PRIORITY_IDLE = 1,
+		PRIORITY_NORMAL = 2,
+		PRIORITY_FORCE = 3
+	};
 
-    enum ParameterMode {
-        FULL_PARAMETER = 0,
-        NONE_PARAMETER = 1
-    };
+	enum ParameterMode {
+		FULL_PARAMETER = 0,
+		NONE_PARAMETER = 1
+	};
 
-    enum MotionProcessCallback {
-        PHYSICS = 0,
-        IDLE = 1,
-        MANUAL = 2
-    };
+	enum MotionProcessCallback {
+		PHYSICS = 0,
+		IDLE = 1,
+		MANUAL = 2
+	};
 
-    String assets;
-    InternalCubismUserModel *internal_model;
-    bool enable_load_expressions;
-    bool enable_load_motions;
+	String assets;
+	InternalCubismUserModel *internal_model;
+	bool enable_load_expressions;
+	bool enable_load_motions;
 
-    float speed_scale;
-    int32_t mask_viewport_size;
-    
-    ParameterMode parameter_mode;
-    bool physics_evaluate;
-    bool pose_update;
-    MotionProcessCallback playback_process_mode;
+	float speed_scale;
+	int32_t mask_viewport_size;
 
-    Array ary_shader;
-    Array ary_parameter;
-    Array ary_part_opacity;
+	ParameterMode parameter_mode;
+	bool physics_evaluate;
+	bool pose_update;
+	MotionProcessCallback playback_process_mode;
 
-    Csm::csmBool anim_loop;
-    Csm::csmBool anim_loop_fade_in;
-    Csm::csmMap<String,anim_expression> dict_anim_expression;
-    String curr_anim_expression_key;
-    Csm::csmMap<String,anim_motion> dict_anim_motion;
-    String curr_anim_motion_key;
+	Array ary_shader;
+	Array ary_parameter;
+	Array ary_part_opacity;
 
-    Csm::csmVector<GDCubismEffect*> _list_cubism_effect;
-    bool cubism_effect_dirty;
+	Csm::csmBool anim_loop;
+	Csm::csmBool anim_loop_fade_in;
+	Csm::csmMap<String, anim_expression> dict_anim_expression;
+	String curr_anim_expression_key;
+	Csm::csmMap<String, anim_motion> dict_anim_motion;
+	String curr_anim_motion_key;
+
+	Csm::csmVector<GDCubismEffect *> _list_cubism_effect;
+	bool cubism_effect_dirty;
 
 protected:
-    static void _bind_methods();
-    void _notification(int p_what);
+	static void _bind_methods();
+	void _notification(int p_what);
 
 private:
-    void load_model(const String asset_path);
-    void clear();
+	void load_model(const String asset_path);
+	void clear();
+	void update_process_internal();
 
 public:
-    Dictionary csm_get_version();
-    moc3FileFormatVersion csm_get_latest_moc_version();
-    moc3FileFormatVersion csm_get_moc_version();
+	Dictionary csm_get_version();
+	moc3FileFormatVersion csm_get_latest_moc_version();
+	moc3FileFormatVersion csm_get_moc_version();
 
-    void set_assets(const String assets);
-    String get_assets() const;
+	void set_assets(const String assets);
+	String get_assets() const;
 
-    void set_load_expressions(const bool enable);
-    bool get_load_expressions() const;
-    void set_load_motions(const bool enable);
-    bool get_load_motions() const;
+	void set_load_expressions(const bool enable);
+	bool get_load_expressions() const;
+	void set_load_motions(const bool enable);
+	bool get_load_motions() const;
 
-    Dictionary get_canvas_info() const;
+	Dictionary get_canvas_info() const;
 
-    bool is_initialized() const;
+	bool is_initialized() const;
 
-    void set_parameter_mode(const ParameterMode value);
-    GDCubismUserModel::ParameterMode get_parameter_mode() const;
+	void set_parameter_mode(const ParameterMode value);
+	GDCubismUserModel::ParameterMode get_parameter_mode() const;
 
-    void set_physics_evaluate(const bool enable) { this->physics_evaluate = enable; }
-    bool get_physics_evaluate() const { return this->physics_evaluate; }
+	void set_physics_evaluate(const bool enable) { this->physics_evaluate = enable; }
+	bool get_physics_evaluate() const { return this->physics_evaluate; }
 
-    void set_pose_update(const bool enable) { this->pose_update = enable; }
-    bool get_pose_update() const { return this->pose_update; }
+	void set_pose_update(const bool enable) { this->pose_update = enable; }
+	bool get_pose_update() const { return this->pose_update; }
 
-    void set_process_callback(const MotionProcessCallback value);
-    GDCubismUserModel::MotionProcessCallback get_process_callback() const;
+	void set_process_callback(const MotionProcessCallback value);
+	GDCubismUserModel::MotionProcessCallback get_process_callback() const;
 
-    void set_speed_scale(const float speed);
-    float get_speed_scale() const;
+	void set_speed_scale(const float speed);
+	float get_speed_scale() const;
 
-    Dictionary get_motions() const;
-    Ref<GDCubismMotionQueueEntryHandle> start_motion(const String str_group, const int32_t no, const Priority priority);
-    Ref<GDCubismMotionQueueEntryHandle> start_motion_loop(const String str_group, const int32_t no, const Priority priority, const bool loop, const bool loop_fade_in);
-    Array get_cubism_motion_queue_entries() const;
-    void stop_motion();
+	Dictionary get_motions() const;
+	Ref<GDCubismMotionQueueEntryHandle> start_motion(const String str_group, const int32_t no, const Priority priority);
+	Ref<GDCubismMotionQueueEntryHandle> start_motion_loop(const String str_group, const int32_t no, const Priority priority, const bool loop, const bool loop_fade_in);
+	Array get_cubism_motion_queue_entries() const;
+	void stop_motion();
 
-    Array get_expressions() const;
-    void start_expression(const String expression_id);
-    void stop_expression();
+	Array get_expressions() const;
+	void start_expression(const String expression_id);
+	void stop_expression();
 
-    Array get_hit_areas() const;
+	Array get_hit_areas() const;
 
-    Array get_parameters() const;
-    Array get_part_opacities() const;
+	Array get_parameters() const;
+	Array get_part_opacities() const;
 
-    Dictionary get_meshes() const;
+	Dictionary get_meshes() const;
 
-    void set_shader(const GDCubismShader e, Ref<Shader> shader) { this->ary_shader[e] = shader; }
-    Ref<Shader> get_shader(const GDCubismShader e) const { return this->ary_shader[e]; }
+	void set_shader(const GDCubismShader e, Ref<Shader> shader) { this->ary_shader[e] = shader; }
+	Ref<Shader> get_shader(const GDCubismShader e) const { return this->ary_shader[e]; }
 
-    // NormAdd
-    void set_shader_add(Ref<Shader> shader) { this->set_shader(GD_CUBISM_SHADER_NORM_ADD, shader); }
-    Ref<Shader> get_shader_add() const { return this->get_shader(GD_CUBISM_SHADER_NORM_ADD); }
-    // NormMix
-    void set_shader_mix(Ref<Shader> shader) { this->set_shader(GD_CUBISM_SHADER_NORM_MIX, shader); }
-    Ref<Shader> get_shader_mix() const { return this->get_shader(GD_CUBISM_SHADER_NORM_MIX); }
-    // NormMul
-    void set_shader_mul(Ref<Shader> shader) { this->set_shader(GD_CUBISM_SHADER_NORM_MUL, shader); }
-    Ref<Shader> get_shader_mul() const { return this->get_shader(GD_CUBISM_SHADER_NORM_MUL); }
-    // Mask
-    void set_shader_mask(Ref<Shader> shader) { this->set_shader(GD_CUBISM_SHADER_MASK, shader); }
-    Ref<Shader> get_shader_mask() const { return this->get_shader(GD_CUBISM_SHADER_MASK); }
-    // MaskAdd
-    void set_shader_mask_add(Ref<Shader> shader) { this->set_shader(GD_CUBISM_SHADER_MASK_ADD, shader); }
-    Ref<Shader> get_shader_mask_add() const { return this->get_shader(GD_CUBISM_SHADER_MASK_ADD); }
-    void set_shader_mask_add_inv(Ref<Shader> shader) { this->set_shader(GD_CUBISM_SHADER_MASK_ADD_INV, shader); }
-    Ref<Shader> get_shader_mask_add_inv() const { return this->get_shader(GD_CUBISM_SHADER_MASK_ADD_INV); }    
-    // MaskMix
-    void set_shader_mask_mix(Ref<Shader> shader) { this->set_shader(GD_CUBISM_SHADER_MASK_MIX, shader); }
-    Ref<Shader> get_shader_mask_mix() const { return this->get_shader(GD_CUBISM_SHADER_MASK_MIX); }
-    void set_shader_mask_mix_inv(Ref<Shader> shader) { this->set_shader(GD_CUBISM_SHADER_MASK_MIX_INV, shader); }
-    Ref<Shader> get_shader_mask_mix_inv() const { return this->get_shader(GD_CUBISM_SHADER_MASK_MIX_INV); }    
-    // MaskMul
-    void set_shader_mask_mul(Ref<Shader> shader) { this->set_shader(GD_CUBISM_SHADER_MASK_MUL, shader); }
-    Ref<Shader> get_shader_mask_mul() const { return this->get_shader(GD_CUBISM_SHADER_MASK_MUL); }
-    void set_shader_mask_mul_inv(Ref<Shader> shader) { this->set_shader(GD_CUBISM_SHADER_MASK_MUL_INV, shader); }
-    Ref<Shader> get_shader_mask_mul_inv() const { return this->get_shader(GD_CUBISM_SHADER_MASK_MUL_INV); }    
+	// NormAdd
+	void set_shader_add(Ref<Shader> shader) { this->set_shader(GD_CUBISM_SHADER_NORM_ADD, shader); }
+	Ref<Shader> get_shader_add() const { return this->get_shader(GD_CUBISM_SHADER_NORM_ADD); }
+	// NormMix
+	void set_shader_mix(Ref<Shader> shader) { this->set_shader(GD_CUBISM_SHADER_NORM_MIX, shader); }
+	Ref<Shader> get_shader_mix() const { return this->get_shader(GD_CUBISM_SHADER_NORM_MIX); }
+	// NormMul
+	void set_shader_mul(Ref<Shader> shader) { this->set_shader(GD_CUBISM_SHADER_NORM_MUL, shader); }
+	Ref<Shader> get_shader_mul() const { return this->get_shader(GD_CUBISM_SHADER_NORM_MUL); }
+	// Mask
+	void set_shader_mask(Ref<Shader> shader) { this->set_shader(GD_CUBISM_SHADER_MASK, shader); }
+	Ref<Shader> get_shader_mask() const { return this->get_shader(GD_CUBISM_SHADER_MASK); }
+	// MaskAdd
+	void set_shader_mask_add(Ref<Shader> shader) { this->set_shader(GD_CUBISM_SHADER_MASK_ADD, shader); }
+	Ref<Shader> get_shader_mask_add() const { return this->get_shader(GD_CUBISM_SHADER_MASK_ADD); }
+	void set_shader_mask_add_inv(Ref<Shader> shader) { this->set_shader(GD_CUBISM_SHADER_MASK_ADD_INV, shader); }
+	Ref<Shader> get_shader_mask_add_inv() const { return this->get_shader(GD_CUBISM_SHADER_MASK_ADD_INV); }
+	// MaskMix
+	void set_shader_mask_mix(Ref<Shader> shader) { this->set_shader(GD_CUBISM_SHADER_MASK_MIX, shader); }
+	Ref<Shader> get_shader_mask_mix() const { return this->get_shader(GD_CUBISM_SHADER_MASK_MIX); }
+	void set_shader_mask_mix_inv(Ref<Shader> shader) { this->set_shader(GD_CUBISM_SHADER_MASK_MIX_INV, shader); }
+	Ref<Shader> get_shader_mask_mix_inv() const { return this->get_shader(GD_CUBISM_SHADER_MASK_MIX_INV); }
+	// MaskMul
+	void set_shader_mask_mul(Ref<Shader> shader) { this->set_shader(GD_CUBISM_SHADER_MASK_MUL, shader); }
+	Ref<Shader> get_shader_mask_mul() const { return this->get_shader(GD_CUBISM_SHADER_MASK_MUL); }
+	void set_shader_mask_mul_inv(Ref<Shader> shader) { this->set_shader(GD_CUBISM_SHADER_MASK_MUL_INV, shader); }
+	Ref<Shader> get_shader_mask_mul_inv() const { return this->get_shader(GD_CUBISM_SHADER_MASK_MUL_INV); }
 
-    // for Signal
-    static void on_motion_finished(Csm::ACubismMotion* motion);
+	// for Signal
+	static void on_motion_finished(Csm::ACubismMotion *motion);
 
-    void _update(const double delta);
+	void _update(const double delta);
 
-    void advance(const double delta);
+	void advance(const double delta);
 
-    bool check_cubism_effect_dirty() const;
-    void cubism_effect_dirty_reset();
+	bool check_cubism_effect_dirty() const;
+	void cubism_effect_dirty_reset();
 
-    // Properties
-    void setup_property();
+	// Properties
+	void setup_property();
 
-    bool _set(const StringName &p_name, const Variant &p_value);
-    bool _get(const StringName &p_name, Variant &r_ret) const;
-    bool _property_can_revert(const StringName &p_name) const;
-    bool _property_get_revert(const StringName &p_name, Variant &r_property) const;
-    void _get_property_list(List<godot::PropertyInfo> *p_list);
+	bool _set(const StringName &p_name, const Variant &p_value);
+	bool _get(const StringName &p_name, Variant &r_ret) const;
+	bool _property_can_revert(const StringName &p_name) const;
+	bool _property_get_revert(const StringName &p_name, Variant &r_property) const;
+	void _get_property_list(List<godot::PropertyInfo> *p_list);
 
-    void set_mask_viewport_size(const int32_t size) { this->mask_viewport_size = size; }
-    int32_t get_mask_viewport_size() const { return this->mask_viewport_size; }
+	void set_mask_viewport_size(const int32_t size) { this->mask_viewport_size = size; }
+	int32_t get_mask_viewport_size() const { return this->mask_viewport_size; }
 
-    void _ready() override;
-    void _enter_tree() override;
-    void _exit_tree() override;
-    void _process(double delta) override;
-    void _physics_process(double delta) override;
+	// _ready, _enter_tree, _exit_tree, _process and _physics_process are
+	// intentionally not overridden so that GDScript users can implement them
+	// freely. The internal processing is done in _notification instead.
 
-    void _on_append_child_act(GDCubismEffect* node);
-    void _on_remove_child_act(GDCubismEffect* node);
+	void _on_append_child_act(GDCubismEffect *node);
+	void _on_remove_child_act(GDCubismEffect *node);
 };
 
 VARIANT_ENUM_CAST(GDCubismUserModel::moc3FileFormatVersion);
@@ -255,8 +243,6 @@ VARIANT_ENUM_CAST(GDCubismUserModel::Priority);
 VARIANT_ENUM_CAST(GDCubismUserModel::ParameterMode);
 VARIANT_ENUM_CAST(GDCubismUserModel::MotionProcessCallback);
 
-
 // ------------------------------------------------------------------ method(s)
-
 
 #endif // GD_CUBISM_USER_MODEL_H
