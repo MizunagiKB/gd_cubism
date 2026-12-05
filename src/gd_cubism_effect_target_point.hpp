@@ -148,8 +148,15 @@ public:
 	float get_eyes_range() const { return this->_eyesRange; }
 
 	void set_target(const Vector2 &target) {
+		// Returning while _target_point is null drops set_target() calls made
+		// before _cubism_init().
+		// get_target() still reports (0, 0), so the stored value and the value
+		// read back do not match.
+		// Create it here with the same setup as _cubism_init(), and keep
+		// the value passed in early.
 		if (this->_target_point == nullptr) {
-			return;
+			this->_target_point = memnew(Csm::CubismTargetPoint);
+			this->_target_point->Set(0.0, 0.0);
 		}
 
 		this->_target_point->Set(
