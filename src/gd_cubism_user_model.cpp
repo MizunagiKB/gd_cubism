@@ -514,6 +514,15 @@ void GDCubismUserModel::_update(const double delta) {
 
 void GDCubismUserModel::advance(const double delta) {
 	ERR_FAIL_COND(this->is_initialized() == false);
+
+	// _update() touches the renderer (subviewports and nodes) and crashes
+	// when the model is outside the scene tree.
+	// Manual playback is often called before add_child(),
+	// so fail here instead of segfaulting.
+	ERR_FAIL_COND_MSG(
+			this->is_inside_tree() == false,
+			"advance() requires the model to be inside the scene tree. Call add_child() first.");
+
 	if (this->playback_process_mode != MANUAL) {
 		return;
 	}

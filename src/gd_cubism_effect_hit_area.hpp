@@ -127,7 +127,17 @@ public:
 			return Dictionary();
 		}
 
+		// A missing id makes dict_mesh[id] null, and dereferencing it crashes.
+		// _cubism_process() in this file already guards with has().
+		if (dict_mesh.has(id) != true) {
+			return Dictionary();
+		}
+
 		MeshInstance2D *p_mesh_inst = cast_to<MeshInstance2D>(dict_mesh[id]);
+		if (p_mesh_inst == nullptr) {
+			return Dictionary();
+		}
+
 		Ref<ArrayMesh> ref_ary_mesh = static_cast<ArrayMesh *>(p_mesh_inst->get_mesh().ptr());
 		if (ref_ary_mesh.is_valid() != true) {
 			return Dictionary();
