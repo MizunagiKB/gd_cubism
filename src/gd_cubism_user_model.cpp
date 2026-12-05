@@ -879,7 +879,13 @@ void GDCubismUserModel::_on_remove_child_act(GDCubismEffect *node) {
 			break;
 		}
 	}
-	this->cubism_effect_dirty = true;
+
+	// The removed effect must receive _cubism_term. Erasing it from the list
+	// first meant it never did. Do not mark the list dirty: the other effects
+	// stay initialized, instead of all running _cubism_term and _cubism_init.
+	if (this->internal_model != nullptr && this->internal_model->IsInitialized() == true) {
+		node->_cubism_term(this->internal_model);
+	}
 }
 
 // ------------------------------------------------------------------ method(s)

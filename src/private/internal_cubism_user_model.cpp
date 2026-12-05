@@ -196,7 +196,11 @@ void InternalCubismUserModel::efx_update(const double delta) {
 	}
 
 	if (this->_owner_viewport->check_cubism_effect_dirty() == true) {
-		this->effect_term();
+		// Do not call effect_term() here.
+		// That would run _cubism_term and _cubism_init on every attached effect.
+		// _cubism_init returns early when _initialized is set, so this only
+		// initializes newly attached effects.
+		// A removed effect receives _cubism_term from _on_remove_child_act.
 		this->effect_init();
 		this->_owner_viewport->cubism_effect_dirty_reset();
 	}
