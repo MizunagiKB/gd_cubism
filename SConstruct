@@ -8,7 +8,6 @@ from pathlib import Path
 
 from SCons.Script import SConscript, ARGUMENTS
 
-
 env = SConscript("godot-cpp/SConstruct")
 
 print("")
@@ -25,7 +24,7 @@ def live2d_arch() -> str:
         "arm32": "armeabi-v7a",
         "universal": "universal",
         "x86_32": "x86",
-        "x86_64": "x86_64"
+        "x86_64": "x86_64",
     }[env["arch"]]
 
 
@@ -339,13 +338,7 @@ elif env["platform"] == "android":
         .joinpath("libLive2DCubismCore.a")
     )
 
-    env.Append(
-        LIBPATH=[
-            os.path.join(
-                CUBISM_NATIVE_CORE_DIR, "lib", "android", arch
-            )
-        ]
-    )
+    env.Append(LIBPATH=[os.path.join(CUBISM_NATIVE_CORE_DIR, "lib", "android", arch)])
     print("                       libs = {:s}".format(str(o_cubism_lib)))
     env.Append(LIBS=["Live2DCubismCore"])
 
