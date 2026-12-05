@@ -69,10 +69,10 @@ GDCubismUserModel performs the following processes every frame. The general orde
 > In the actual program code (as of version 0.6), it is called as follows with _process as the trigger.
 
 
-NOTE: _process is when playback_process_mode is set to IDLE. For PHYSICS, it is _physics_process, and for MANUAL, it is _advance.
+NOTE: This is when playback_process_mode is set to IDLE (NOTIFICATION_INTERNAL_PROCESS). For PHYSICS, it is NOTIFICATION_INTERNAL_PHYSICS_PROCESS, and for MANUAL, it is _advance. _process and _physics_process of GDCubismUserModel are not used, so they can be defined in a script.
 
 
-* _GDCubismUserModel_._process
+* _GDCubismUserModel_._notification
 ** _GDCubismUserModel_._update
 
 *** _InternalCubismModel_.pro_update

@@ -144,9 +144,9 @@ enum ParameterMode::
 
 enum MotionProcessCallback::
 * PHYSICS = 0 +
-アニメーションの更新処理を __physics_process_ 関数内で行います。物理シミュレーションとインタラクションさせたい時に使用します。
+アニメーションの更新処理を内部の物理処理（_set_physics_process_internal_）内で行います。物理シミュレーションとインタラクションさせたい時に使用します。 _GDCubismUserModel_ は __physics_process_ を使用しないため、スクリプトで自由に定義できます。
 * IDLE = 1 +
-アニメーションの更新処理を __process_ 関数内で行います。
+アニメーションの更新処理を内部の処理（_set_process_internal_）内で行います。 _GDCubismUserModel_ は __process_ を使用しないため、スクリプトで自由に定義できます。
 * MANUAL = 2 +
 アニメーションの更新処理を行いません。アニメーションを処理するには <<id-method-advance,_advance_>> 関数を使用します。
 

@@ -172,10 +172,52 @@ void GDCubismUserModel::_bind_methods() {
 }
 
 void GDCubismUserModel::_notification(int p_what) {
-	if (p_what == NOTIFICATION_PREDELETE) {
-		this->clear();
-		this->ary_shader.clear();
+	switch (p_what) {
+		case NOTIFICATION_PREDELETE: {
+			this->clear();
+			this->ary_shader.clear();
+		} break;
+
+		case NOTIFICATION_ENTER_TREE: {
+			this->update_process_internal();
+		} break;
+
+		case NOTIFICATION_POST_ENTER_TREE: {
+			// Sent just before NOTIFICATION_READY. The model is (re)loaded here
+			// so that it is ready before a user script's _ready is called.
+			// (Extension notifications run after the script's _ready virtual.)
+			if (this->is_node_ready() == false) {
+				if (!this->assets.is_empty()) {
+					this->load_model(this->assets);
+				}
+			}
+		} break;
+
+		case NOTIFICATION_INTERNAL_PROCESS: {
+			if (this->is_initialized() == false) {
+				return;
+			}
+			if (this->playback_process_mode != IDLE) {
+				return;
+			}
+			this->_update(this->get_process_delta_time());
+		} break;
+
+		case NOTIFICATION_INTERNAL_PHYSICS_PROCESS: {
+			if (this->is_initialized() == false) {
+				return;
+			}
+			if (this->playback_process_mode != PHYSICS) {
+				return;
+			}
+			this->_update(this->get_physics_process_delta_time());
+		} break;
 	}
+}
+
+void GDCubismUserModel::update_process_internal() {
+	this->set_process_internal(this->playback_process_mode == IDLE);
+	this->set_physics_process_internal(this->playback_process_mode == PHYSICS);
 }
 
 Dictionary GDCubismUserModel::csm_get_version() {
@@ -261,6 +303,7 @@ GDCubismUserModel::ParameterMode GDCubismUserModel::get_parameter_mode() const {
 
 void GDCubismUserModel::set_process_callback(const MotionProcessCallback value) {
 	this->playback_process_mode = value;
+	this->update_process_internal();
 }
 
 GDCubismUserModel::MotionProcessCallback GDCubismUserModel::get_process_callback() const {
@@ -822,46 +865,6 @@ void GDCubismUserModel::load_model(const String assets) {
 
 	this->setup_property();
 	this->notify_property_list_changed();
-}
-
-void GDCubismUserModel::_ready() {
-	if (!this->assets.is_empty()) {
-		this->load_model(this->assets);
-	}
-}
-
-void GDCubismUserModel::_enter_tree() {
-	if (this->is_initialized() == false) {
-		return;
-	}
-}
-
-void GDCubismUserModel::_exit_tree() {
-	if (this->is_initialized() == false) {
-		return;
-	}
-}
-
-void GDCubismUserModel::_process(double delta) {
-	if (this->is_initialized() == false) {
-		return;
-	}
-	if (this->playback_process_mode != IDLE) {
-		return;
-	}
-
-	this->_update(delta);
-}
-
-void GDCubismUserModel::_physics_process(double delta) {
-	if (this->is_initialized() == false) {
-		return;
-	}
-	if (this->playback_process_mode != PHYSICS) {
-		return;
-	}
-
-	this->_update(delta);
 }
 
 void GDCubismUserModel::_on_append_child_act(GDCubismEffect *node) {

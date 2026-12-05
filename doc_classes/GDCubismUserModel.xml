@@ -604,11 +604,13 @@
 			When this is specified, motion playback cannot be performed by the [method GDCubismUserModel.start_motion] function.
 		</constant>
 		<constant name="PHYSICS" value="0" enum="MotionProcessCallback">
-			The animation update process is performed within the [code]_physics_process[/code] function.
+			The animation update process is performed during the internal physics processing ([code]set_physics_process_internal[/code]).
 			Use this when you want to interact with physical simulation.
+			[code]_physics_process[/code] is not used by GDCubismUserModel, so it can be freely defined in a script.
 		</constant>
 		<constant name="IDLE" value="1" enum="MotionProcessCallback">
-			The animation update process is performed within the [code]_process[/code] function.
+			The animation update process is performed during the internal processing ([code]set_process_internal[/code]).
+			[code]_process[/code] is not used by GDCubismUserModel, so it can be freely defined in a script.
 		</constant>
 		<constant name="MANUAL" value="2" enum="MotionProcessCallback">
 			No animation update process is performed. To process the animation, use the [method GDCubismUserModel.advance] function.
