@@ -40,17 +40,21 @@ void GDCubismEffect::_cubism_prologue(InternalCubismUserModel *model, const doub
 void GDCubismEffect::_cubism_process(InternalCubismUserModel *model, const double delta) {}
 void GDCubismEffect::_cubism_epilogue(InternalCubismUserModel *model, const double delta) {}
 
-void GDCubismEffect::_enter_tree() {
-	GDCubismUserModel *node = Object::cast_to<GDCubismUserModel>(this->get_parent());
-	if (node != nullptr) {
-		node->_on_append_child_act(this);
-	}
-}
+void GDCubismEffect::_notification(int p_what) {
+	switch (p_what) {
+		case NOTIFICATION_ENTER_TREE: {
+			GDCubismUserModel *node = Object::cast_to<GDCubismUserModel>(this->get_parent());
+			if (node != nullptr) {
+				node->_on_append_child_act(this);
+			}
+		} break;
 
-void GDCubismEffect::_exit_tree() {
-	GDCubismUserModel *node = Object::cast_to<GDCubismUserModel>(this->get_parent());
-	if (node != nullptr) {
-		node->_on_remove_child_act(this);
+		case NOTIFICATION_EXIT_TREE: {
+			GDCubismUserModel *node = Object::cast_to<GDCubismUserModel>(this->get_parent());
+			if (node != nullptr) {
+				node->_on_remove_child_act(this);
+			}
+		} break;
 	}
 }
 

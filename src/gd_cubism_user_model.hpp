@@ -126,6 +126,7 @@ protected:
 private:
 	void load_model(const String asset_path);
 	void clear();
+	void update_process_internal();
 
 public:
 	Dictionary csm_get_version();
@@ -229,11 +230,9 @@ public:
 	void set_mask_viewport_size(const int32_t size) { this->mask_viewport_size = size; }
 	int32_t get_mask_viewport_size() const { return this->mask_viewport_size; }
 
-	void _ready() override;
-	void _enter_tree() override;
-	void _exit_tree() override;
-	void _process(double delta) override;
-	void _physics_process(double delta) override;
+	// _ready, _enter_tree, _exit_tree, _process and _physics_process are
+	// intentionally not overridden so that GDScript users can implement them
+	// freely. The internal processing is done in _notification instead.
 
 	void _on_append_child_act(GDCubismEffect *node);
 	void _on_remove_child_act(GDCubismEffect *node);

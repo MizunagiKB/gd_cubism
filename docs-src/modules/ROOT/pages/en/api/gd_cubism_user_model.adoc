@@ -145,9 +145,9 @@ When this is specified, motion playback cannot be performed by the <<id-method-s
 [[id-enum-motion_process_callback]]
 enum MotionProcessCallback::
 * PHYSICS = 0 +
-The animation update process is performed within the __physics_process_ function. Use this when you want to interact with physical simulation.
+The animation update process is performed during the internal physics processing (_set_physics_process_internal_). Use this when you want to interact with physical simulation. Since _GDCubismUserModel_ does not use __physics_process_, you can freely define it in a script.
 * IDLE = 1 +
-The animation update process is performed within the __process_ function.
+The animation update process is performed during the internal processing (_set_process_internal_). Since _GDCubismUserModel_ does not use __process_, you can freely define it in a script.
 * MANUAL = 2 +
 No animation update process is performed. To process the animation, use the <<id-method-advance,_advance_>> function.
 
