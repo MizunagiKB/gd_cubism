@@ -1,4 +1,4 @@
-= Building with GitHub Actions
+= GitHub Actions
 :encoding: utf-8
 :lang: en
 :author: MizunagiKB <mizukb@live.jp>
