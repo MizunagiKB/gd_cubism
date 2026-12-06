@@ -28,7 +28,7 @@ endif::env-github,env-vscode[]
 
 [NOTE]
 ====
-0.10.0 から Cubism SDK for Native 5-r.5 未満でのビルドができなくなります。ビルド時、および配置する Cubism Core は CubismSdkForNative-5-r.5 以降を使用してください。
+0.11.0 から Cubism SDK for Native 5-r.5 未満でのビルドができなくなります。ビルド時、および配置する Cubism Core は CubismSdkForNative-5-r.5 以降を使用してください。
 ====
 
 [IMPORTANT]

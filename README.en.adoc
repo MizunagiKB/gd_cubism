@@ -89,7 +89,7 @@ If you are considering distributing or selling a product incorporating GDCubism,
 
 [NOTE]
 ====
-Starting with version 0.10.0, GDCubism can no longer be built with Cubism SDK for Native older than 5-r.5. Use CubismSdkForNative-5-r.5 or later when building, and for the Cubism Core library you install.
+Starting with version 0.11.0, GDCubism can no longer be built with Cubism SDK for Native older than 5-r.5. Use CubismSdkForNative-5-r.5 or later when building, and for the Cubism Core library you install.
 ====
 
 [IMPORTANT]
