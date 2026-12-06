@@ -15,6 +15,12 @@ uniform float mask_scale;
 uniform vec2 canvas_size;
 uniform vec2 mesh_offset;
 
+// Cubism SDK blend types for this drawable. Integer values match Live2DCubismCore.h
+// (csmColorBlendType and csmAlphaBlendType). Built-in shaders ignore them.
+// Read these in a replacement shader to implement modes such as Screen.
+uniform int color_blend_type;
+uniform int alpha_blend_type;
+
 varying vec2 MASK_UV;
 varying vec4 modulate;
 
