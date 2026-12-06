@@ -1,0 +1,281 @@
+= GitHub Actions によるビルド
+:encoding: utf-8
+:lang: ja
+:author: MizunagiKB <mizukb@live.jp>
+:copyright: 2023 MizunagiKB
+:doctype: book
+:source-highlighter: highlight.js
+:icons: font
+:experimental:
+:stylesdir: ./res/theme/css
+:stylesheet: mizunagi-works.css
+ifdef::env-github,env-vscode[]
+:adocsuffix: .adoc
+endif::env-github,env-vscode[]
+ifndef::env-github,env-vscode[]
+:adocsuffix: .html
+endif::env-github,env-vscode[]
+
+
+xref:ja/build_github_workflow.adoc[Japanese] / xref:en/build_github_workflow.adoc[English]
+
+
+== GitHub Actions によるビルド
+
+手元に各プラットフォームのビルド環境が無い場合は、ビルド専用の private リポジトリを各自で用意し、GitHub Actions でビルドできます。
+
+このリポジトリに置くのは workflow と、使用許諾契約書に同意して入手した Cubism SDK for Native の zip です。GDCubism のソースコードは、workflow の実行時にオリジナルのリポジトリ `MizunagiKB/gd_cubism` から取得します。
+
+Windows、macOS、Linux 上で直接ビルドする手順は xref:ja/build.adoc[ビルド方法] を参照してください。
+
+
+=== 作業前の確認
+
+Cubism SDK for Native は、Live2D のダウンロードページで使用許諾契約書を読み、同意してから入手します。
+
+* link:https://www.live2d.com/sdk/download/native/[Cubism SDK for Native のダウンロード]
+* link:https://www.live2d.com/eula/live2d-proprietary-software-license-agreement_jp.html[Live2D Proprietary Software 使用許諾契約書]
+* link:https://www.live2d.com/eula/live2d-open-software-license-agreement_jp.html[Live2D Open Software 使用許諾契約書]
+
+[IMPORTANT]
+====
+次の三点を守って作業してください。
+
+* SDK の zip を含むリポジトリは private にする。
+* Cubism SDK for Native は、ダウンロードページで使用許諾契約書に同意したうえで入手し、ビルド用リポジトリの `thirdparty` へ zip のまま置く。workflow からは取得しない。
+* ビルド結果を公開する場合は xref:ja/license.adoc[ライセンスについて] を確認する。
+====
+
+
+== 手順
+
+=== ビルド用リポジトリの作成
+
+GitHub でリポジトリを新規作成し、公開範囲を Private にしてください。README やライセンスファイルは追加せず、空のリポジトリとして作成してください。
+
+このリポジトリはビルド専用です。GDCubism 本体のリポジトリには、SDK も workflow も追加しません。
+
+このドキュメントに沿って進めると、最終的なフォルダ構成は次の様になります。
+
+[source]
+----
+.
+├── .github
+│   └── workflows
+│       └── build.yaml
+└── thirdparty
+    └── CubismSdkForNative-5-r.5.zip
+----
+
+
+=== Cubism SDK for Native の入手
+
+xref:ja/install.adoc[導入方法] と同じく、ダウンロードページで使用許諾契約書を確認し、同意してから Cubism SDK for Native を入手してください。
+
+0.11.0 以降は CubismSdkForNative-5-r.5 以降を使用します。
+
+* Live2D Official website - https://www.live2d.com/
+
+入手した zip は展開せず、`thirdparty/CubismSdkForNative-5-r.5.zip` としてビルド用リポジトリへ置いてください。
+
+workflow は実行時にこの zip を展開し、取得した GDCubism の `thirdparty` へ配置します。展開後のフォルダ構成は、xref:ja/build.adoc[ビルド方法] の「CubismSdkForNativeの入手と配置」と同じです。
+
+
+=== workflow の追加
+
+`.github/workflows/build.yaml` を作成し、次の内容を保存してください。
+
+[source, yaml]
+----
+name: Build GDCubism
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Public gd_cubism ref
+        required: true
+        default: main
+      windows:
+        description: Windows x86_64
+        type: boolean
+        default: true
+      macos:
+        description: macOS universal
+        type: boolean
+        default: false
+      linux:
+        description: Linux x86_64
+        type: boolean
+        default: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      include: ${{ steps.matrix.outputs.include }}
+    steps:
+      - id: matrix
+        shell: bash
+        run: |
+          include='[]'
+          add() {
+            include=$(jq -c --argjson item "$1" '. += [$item]' <<<"$include")
+          }
+          if [ "${{ inputs.windows }}" = "true" ]; then
+            add '{"name":"windows-debug","runner":"windows-latest","platform":"windows","arch":"x86_64","target":"template_debug"}'
+            add '{"name":"windows-release","runner":"windows-latest","platform":"windows","arch":"x86_64","target":"template_release"}'
+          fi
+          if [ "${{ inputs.macos }}" = "true" ]; then
+            add '{"name":"macos-debug","runner":"macos-latest","platform":"macos","arch":"universal","target":"template_debug"}'
+            add '{"name":"macos-release","runner":"macos-latest","platform":"macos","arch":"universal","target":"template_release"}'
+          fi
+          if [ "${{ inputs.linux }}" = "true" ]; then
+            add '{"name":"linux-debug","runner":"ubuntu-latest","platform":"linux","arch":"x86_64","target":"template_debug"}'
+            add '{"name":"linux-release","runner":"ubuntu-latest","platform":"linux","arch":"x86_64","target":"template_release"}'
+          fi
+          if [ "$include" = "[]" ]; then
+            echo "Select at least one platform." >&2
+            exit 1
+          fi
+          echo "include=$include" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: prepare
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.prepare.outputs.include) }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/checkout@v7
+        with:
+          repository: MizunagiKB/gd_cubism
+          ref: ${{ inputs.ref }}
+          path: src
+          submodules: recursive
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - if: matrix.platform == 'windows'
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - run: python -m pip install "scons==4.7"
+
+      - name: Extract SDK
+        shell: bash
+        run: python -m zipfile -e thirdparty/CubismSdkForNative-5-r.5.zip src/thirdparty
+
+      - name: Build
+        working-directory: src
+        shell: bash
+        run: scons platform=${{ matrix.platform }} arch=${{ matrix.arch }} target=${{ matrix.target }} GDCUBISM_DYLIB=1 -j2
+
+      - name: Stage addon files
+        working-directory: src
+        shell: bash
+        run: |
+          stage="${GITHUB_WORKSPACE}/dist/addons/gd_cubism"
+          mkdir -p "$stage"
+          cp demo/addons/gd_cubism/gd_cubism.gdextension "$stage/"
+          find demo/addons/gd_cubism/bin -name 'libgd_cubism*' -type f | while read -r f; do
+            rel="${f#demo/addons/gd_cubism/}"
+            mkdir -p "$stage/$(dirname "$rel")"
+            cp "$f" "$stage/$rel"
+          done
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.name }}
+          path: dist/
+
+  package:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: MizunagiKB/gd_cubism
+          ref: ${{ inputs.ref }}
+
+      - uses: actions/download-artifact@v8
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Assemble zip
+        shell: bash
+        run: |
+          dest=release/addons/gd_cubism
+          mkdir -p "$dest"
+          cp -a demo/addons/gd_cubism/res demo/addons/gd_cubism/cs "$dest/"
+          cp artifacts/addons/gd_cubism/gd_cubism.gdextension "$dest/"
+          cp -a artifacts/addons/gd_cubism/bin "$dest/"
+          mkdir -p "$dest/doc/ja" "$dest/doc/en"
+          cp docs-src/modules/ROOT/pages/ja/install.adoc "$dest/doc/ja/"
+          cp docs-src/modules/ROOT/pages/ja/license.adoc "$dest/doc/ja/"
+          cp docs-src/modules/ROOT/pages/en/install.adoc "$dest/doc/en/"
+          cp docs-src/modules/ROOT/pages/en/license.adoc "$dest/doc/en/"
+          cd release && zip -r ../gdcubism.zip addons
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: gdcubism
+          path: gdcubism.zip
+----
+
+この workflow は `MizunagiKB/gd_cubism` を checkout してビルドします。Cubism SDK for Native をダウンロードする step は書きません。
+
+ファイルを配置したら、ビルド用リポジトリへ push してください。`YOUR_ACCOUNT` と `YOUR_PRIVATE_REPO` は、作成したリポジトリに合わせて書き換えてください。
+
+[source, bash]
+----
+git clone https://github.com/YOUR_ACCOUNT/YOUR_PRIVATE_REPO.git
+cd YOUR_PRIVATE_REPO
+git add .github/workflows/build.yaml
+git add thirdparty/CubismSdkForNative-5-r.5.zip
+git commit -m "Add build workflow and Cubism SDK for Native"
+git push
+----
+
+
+=== GitHub Actions の実行
+
+ビルド用リポジトリで Actions を有効にしてから、Actions タブで workflow を実行してください。
+
+実行時には、ビルドする GDCubism の ref を指定できます。ブランチ名やタグを指定し、未指定の場合は `main` を使用します。
+
+ビルドするプラットフォームは、次のチェックボックスで選びます。初期状態では Windows がオン、macOS と Linux がオフです。
+
+* Windows x86_64
+* macOS universal
+* Linux x86_64
+
+ビルドが完了すると、チェックしたプラットフォームの Artifact が保存されます。debug と release が1つずつです。
+
+* windows-debug
+* windows-release
+* macos-debug
+* macos-release
+* linux-debug
+* linux-release
+
+各 Artifact の中身は `addons/gd_cubism/` です。`gd_cubism.gdextension` と、そのプラットフォーム向けの `bin` 以下の `libgd_cubism` が入っています。
+
+これらをまとめた Artifact `gdcubism` も保存されます。中身は `gdcubism.zip` で、展開すると `addons/gd_cubism/` になります。チェックしたプラットフォームのライブラリと `gd_cubism.gdextension` に加え、`res`、`cs`、導入とライセンスの文書が含まれます。
+
+Artifacts には保持期限があります。必要なファイルは期限が切れる前にダウンロードしてください。
+
+
+=== private リポジトリの削除
+
+ビルド結果を手元へ保存し、ビルド用リポジトリが不要になった場合は削除してください。SDK の zip を含んだリポジトリは public に変更しないでください。
+
+
+== ビルド結果の利用
+
+利用する場合は `gdcubism.zip` を展開してください。中にある `addons` フォルダの配置と、Cubism Core の配置は xref:ja/install.adoc[導入方法] を参照してください。

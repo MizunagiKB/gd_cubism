@@ -21,6 +21,9 @@ xref:ja/build.adoc[Japanese] / xref:en/build.adoc[English]
 
 
 == ビルド方法
+
+GitHub Actions を使い、private リポジトリでビルドする手順は xref:ja/build_github_workflow.adoc[GitHub Actions によるビルド] を参照してください。
+
 === ソースコードの取得と準備
 
 まずgd_cubismをgit cloneしてください。

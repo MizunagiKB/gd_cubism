@@ -95,6 +95,7 @@ GDCubism を組み込んでの配布や販売を考えている場合は以下�
 === ソースからビルド
 
 * xref:ja/build.adoc[]
+* xref:ja/build_github_workflow.adoc[]
 
 
 == 使用方法
