@@ -120,9 +120,11 @@ moc3 file version from 3.3.00 to 3.3.03
 * CSM_MOC_VERSION_40 = 3 +
 moc3 file version from 4.0.00 to 4.1.05
 * CSM_MOC_VERSION_42 = 4 +
-moc3 file version from 4.2.00 to 4.2.02
+moc3 file version from 4.2.00 to 4.2.04
 * CSM_MOC_VERSION_50 = 5 +
-moc3 file version 5.0.00 and above
+moc3 file version from 5.0.00 to 5.2.03
+* CSM_MOC_VERSION_53 = 6 +
+moc3 file version 5.3.00 and above
 
 [[id-enum-priority]]
 enum Priority::

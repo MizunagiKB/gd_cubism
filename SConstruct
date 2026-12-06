@@ -340,7 +340,7 @@ elif env["platform"] == "android":
 
     env.Append(LIBPATH=[os.path.join(CUBISM_NATIVE_CORE_DIR, "lib", "android", arch)])
     print("                       libs = {:s}".format(str(o_cubism_lib)))
-    env.Append(LIBS=["Live2DCubismCore"])
+    env.Append(LIBS=["Live2DCubismCore", "log"])
 
 else:
     print("!!! Unsupported platform !!!")

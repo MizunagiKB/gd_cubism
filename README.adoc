@@ -34,9 +34,14 @@ endif::env-github,env-vscode[]
 この GDExtension は Godot Engine 4.3 以上で使用可能です。（4.1, 4.2 で使用したい場合は link:https://github.com/MizunagiKB/gd_cubism/releases/tag/v0.8.2-godot4.1[v0.8.2-godot4.1] を使用してください）
 ====
 
+[NOTE]
+====
+0.11.0 から Cubism SDK for Native 5-r.5 未満でのビルドができなくなります。ビルド時、および配置する Cubism Core は CubismSdkForNative-5-r.5 以降を使用してください。
+====
+
 [IMPORTANT]
 ====
-0.9から描画方法が直接描画に変わり、 Godot Engine の処理負荷と GPU メモリの消費を大幅に抑える事に成功しました。
+0.9 から描画方法が直接描画に変わり、 Godot Engine の処理負荷と GPU メモリの消費を大幅に抑える事に成功しました。
 
 一方でいくつか変更が生じています。最も大きな変更点は _GDCubismUserModel_ が _SubViewport_ ではなくなった点です。
 
