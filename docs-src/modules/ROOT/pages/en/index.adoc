@@ -96,6 +96,7 @@ If you are considering distributing or selling a product incorporating GDCubism,
 === How to build
 
 * xref:en/build.adoc[]
+* xref:en/build_github_workflow.adoc[]
 
 
 === Usage
