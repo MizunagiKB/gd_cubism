@@ -26,6 +26,9 @@ src/gen
 *.lib
 *.csproj.old
 
+# for GDCubism addon
+demo/addons/gd_cubism/gd_cubism.gdextension
+
 # for Antora
 docs
 docs-site/node_modules

@@ -20,10 +20,12 @@ public partial class GDCubismUserModelCS : GodotObject
         CSM_MOC_VERSION_33 = 2,
         /// <summary>moc3 file version 4.0.00 - 4.1.05</summary>
         CSM_MOC_VERSION_40 = 3,
-        /// <summary>moc3 file version 4.2.00 - 4.2.02</summary>
+        /// <summary>moc3 file version 4.2.00 - 4.2.04</summary>
         CSM_MOC_VERSION_42 = 4,
-        /// <summary>moc3 file version 5.0.00 -</summary>
-        CSM_MOC_VERSION_50 = 5
+        /// <summary>moc3 file version 5.0.00 - 5.2.03</summary>
+        CSM_MOC_VERSION_50 = 5,
+        /// <summary>moc3 file version 5.3.00 -</summary>
+        CSM_MOC_VERSION_53 = 6
     }
 
     public enum PriorityEnum : long

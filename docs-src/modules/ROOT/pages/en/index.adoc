@@ -26,6 +26,11 @@ This software (GDCubism) is an **unofficial** GDExtension that makes the link:ht
 This GDExtension is available for use with Godot Engine 4.3 and above. (If you wish to use it with versions 4.1 or 4.2, please use link:https://github.com/MizunagiKB/gd_cubism/releases/tag/v0.8.2-godot4.1[v0.8.2-godot4.1])
 ====
 
+[NOTE]
+====
+Starting with version 0.10.0, GDCubism can no longer be built with Cubism SDK for Native older than 5-r.5. Use CubismSdkForNative-5-r.5 or later when building, and for the Cubism Core library you install.
+====
+
 [IMPORTANT]
 ====
 Starting from version 0.9, the rendering method has been switched to direct rendering, significantly reducing the processing load on the Godot Engine and GPU memory consumption.
