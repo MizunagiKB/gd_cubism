@@ -51,16 +51,16 @@ public partial class GDCubismEffectTargetPointCS : GDCubismEffectCS
         get { return (float)this.InternalObject.Call("get_body_range"); }
     }
 
-    public String EyesAngleX
+    public String EyesBallX
     {
-        set { this.InternalObject.Call("set_eyes_angle_x", (String)value); }
-        get { return (String)this.InternalObject.Call("get_eyes_angle_x"); }
+        set { this.InternalObject.Call("set_eyes_ball_x", (String)value); }
+        get { return (String)this.InternalObject.Call("get_eyes_ball_x"); }
     }
 
-    public String EyesAngleY
+    public String EyesBallY
     {
-        set { this.InternalObject.Call("set_eyes_angle_y", (String)value); }
-        get { return (String)this.InternalObject.Call("get_eyes_angle_y"); }
+        set { this.InternalObject.Call("set_eyes_ball_y", (String)value); }
+        get { return (String)this.InternalObject.Call("get_eyes_ball_y"); }
     }
 
     public float EyesRange

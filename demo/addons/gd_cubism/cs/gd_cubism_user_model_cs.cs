@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2023 MizunagiKB <mizukb@live.jp>
 using System;
+using System.Collections.Generic;
 using Godot;
 using Godot.NativeInterop;
 
@@ -8,7 +9,7 @@ using Godot.NativeInterop;
 #pragma warning disable CA1050
 
 
-public partial class GDCubismUserModelCS : GodotObject
+public partial class GDCubismUserModelCS
 {
     public enum Moc3FileFormatVersionEnum : long
     {
@@ -408,11 +409,11 @@ public partial class GDCubismUserModelCS : GodotObject
     /// <summary>
     ///     Retrieves the controller class for operating the currently held Live2D model.
     /// </summary>
-    /// <returns>Godot.Collections.Array</returns>
-    public Godot.Collections.Array<GDCubismParameterCS> GetParameters()
+    /// <returns>System.Collections.Generic.List</returns>
+    public List<GDCubismParameterCS> GetParameters()
     {
         Godot.Collections.Array<GodotObject> ary = (Godot.Collections.Array<GodotObject>)this.InternalObject.Call("get_parameters");
-        Godot.Collections.Array<GDCubismParameterCS> ary_result = new();
+        List<GDCubismParameterCS> ary_result = new();
         foreach (GodotObject o in ary)
         {
             ary_result.Add(new GDCubismParameterCS(o));
@@ -424,11 +425,11 @@ public partial class GDCubismUserModelCS : GodotObject
     /// <summary>
     ///     Retrieves the controller class for operating the transparency of the parts of the currently held Live2D model.
     /// </summary>
-    /// <returns>Godot.Collections.Array</returns>
-    public Godot.Collections.Array<GDCubismPartOpacityCS> GetPartOpacities()
+    /// <returns>System.Collections.Generic.List</returns>
+    public List<GDCubismPartOpacityCS> GetPartOpacities()
     {
         Godot.Collections.Array<GodotObject> ary = (Godot.Collections.Array<GodotObject>)this.InternalObject.Call("get_part_opacities");
-        Godot.Collections.Array<GDCubismPartOpacityCS> ary_result = new();
+        List<GDCubismPartOpacityCS> ary_result = new();
         foreach (GodotObject o in ary)
         {
             ary_result.Add(new GDCubismPartOpacityCS(o));
@@ -452,9 +453,11 @@ public partial class GDCubismUserModelCS : GodotObject
     /// <param name="grp_name"></param>
     /// <param name="no"></param>
     /// <param name="priority"></param>
-    public void StartMotion(String grp_name, int no, PriorityEnum priority)
+    public GDCubismMotionQueueEntryHandleCS StartMotion(String grp_name, int no, PriorityEnum priority)
     {
-        this.InternalObject.Call("start_motion", grp_name, no, (int)priority);
+        return new GDCubismMotionQueueEntryHandleCS(
+            this.InternalObject.Call("start_motion", grp_name, no, (int)priority).As<GodotObject>()
+        );
     }
 
     /// <summary>
@@ -467,9 +470,11 @@ public partial class GDCubismUserModelCS : GodotObject
     /// <param name="priority"></param>
     /// <param name="loop"></param>
     /// <param name="loop_in_fade"></param>
-    public void StartMotionLoop(String grp_name, int no, PriorityEnum priority, bool loop, bool loop_in_fade)
+    public GDCubismMotionQueueEntryHandleCS StartMotionLoop(String grp_name, int no, PriorityEnum priority, bool loop, bool loop_in_fade)
     {
-        this.InternalObject.Call("start_motion_loop", grp_name, no, (int)priority, loop, loop_in_fade);
+        return new GDCubismMotionQueueEntryHandleCS(
+            this.InternalObject.Call("start_motion_loop", grp_name, no, (int)priority, loop, loop_in_fade).As<GodotObject>()
+        );
     }
 
     /// <summary>
