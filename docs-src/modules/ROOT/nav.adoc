@@ -3,6 +3,7 @@
 * xref:ja/license.adoc[]
 * xref:ja/install.adoc[]
 * xref:ja/build.adoc[]
+* xref:ja/build_github_workflow.adoc[]
 * xref:ja/usage.adoc[]
 * API
 ** xref:ja/api/gd_cubism_effect.adoc[]
@@ -26,6 +27,7 @@
 * xref:en/license.adoc[]
 * xref:en/install.adoc[]
 * xref:en/build.adoc[]
+* xref:en/build_github_workflow.adoc[]
 * xref:en/usage.adoc[]
 * API
 ** xref:en/api/gd_cubism_effect.adoc[]

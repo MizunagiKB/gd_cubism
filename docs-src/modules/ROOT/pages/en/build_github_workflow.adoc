@@ -1,0 +1,281 @@
+= GitHub Actions
+:encoding: utf-8
+:lang: en
+:author: MizunagiKB <mizukb@live.jp>
+:copyright: 2026 MizunagiKB
+:doctype: book
+:source-highlighter: highlight.js
+:icons: font
+:experimental:
+:stylesdir: ./res/theme/css
+:stylesheet: mizunagi-works.css
+ifdef::env-github,env-vscode[]
+:adocsuffix: .adoc
+endif::env-github,env-vscode[]
+ifndef::env-github,env-vscode[]
+:adocsuffix: .html
+endif::env-github,env-vscode[]
+
+
+xref:ja/build_github_workflow.adoc[Japanese] / xref:en/build_github_workflow.adoc[English]
+
+
+== Building with GitHub Actions
+
+If you do not have local build environments for the supported platforms, you can build GDCubism with GitHub Actions by creating a dedicated private repository.
+
+The private repository contains the workflow and the Cubism SDK for Native ZIP archive obtained after accepting the applicable license agreements. The workflow retrieves the GDCubism source code from the original `MizunagiKB/gd_cubism` repository when it runs.
+
+For instructions on building directly on Windows, macOS, or Linux, see xref:en/build.adoc[How to build].
+
+
+=== Before You Begin
+
+Before obtaining Cubism SDK for Native, review and accept the license agreements on the Live2D download page.
+
+* link:https://www.live2d.com/sdk/download/native/[Download Cubism SDK for Native]
+* link:https://www.live2d.com/eula/live2d-proprietary-software-license-agreement_en.html[Live2D Proprietary Software License Agreement]
+* link:https://www.live2d.com/eula/live2d-open-software-license-agreement_en.html[Live2D Open Software License Agreement]
+
+[IMPORTANT]
+====
+Observe the following requirements:
+
+* Keep the repository containing the SDK ZIP archive private.
+* Obtain Cubism SDK for Native only after accepting the license agreements on the download page, and place the unmodified ZIP archive in the `thirdparty` directory of the build repository. Do not download the SDK from the workflow.
+* Before publishing build artifacts, review xref:en/license.adoc[License].
+====
+
+
+== Procedure
+
+=== Creating a Build Repository
+
+Create a new repository on GitHub and set its visibility to Private. Create an empty repository without adding a README or license file.
+
+Use this repository exclusively for builds. Do not add the SDK or this workflow to the GDCubism source repository.
+
+After completing this procedure, the build repository will have the following structure:
+
+[source]
+----
+.
+├── .github
+│   └── workflows
+│       └── build.yaml
+└── thirdparty
+    └── CubismSdkForNative-5-r.5.zip
+----
+
+
+=== Obtaining Cubism SDK for Native
+
+As described in xref:en/install.adoc[Installing GDCubism], review and accept the license agreements on the download page before obtaining Cubism SDK for Native.
+
+GDCubism 0.11.0 and later require CubismSdkForNative-5-r.5 or later.
+
+* Live2D official website - https://www.live2d.com/
+
+Do not extract the downloaded archive. Place it in the build repository as `thirdparty/CubismSdkForNative-5-r.5.zip`.
+
+When the workflow runs, it extracts this archive into the `thirdparty` directory of the checked-out GDCubism source tree. The resulting directory structure is the same as the one described under “Preparation of CubismSdkForNative” in xref:en/build.adoc[How to build].
+
+
+=== Adding the Workflow
+
+Create `.github/workflows/build.yaml` and save the following contents:
+
+[source, yaml]
+----
+name: Build GDCubism
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Public gd_cubism ref
+        required: true
+        default: main
+      windows:
+        description: Windows x86_64
+        type: boolean
+        default: true
+      macos:
+        description: macOS universal
+        type: boolean
+        default: false
+      linux:
+        description: Linux x86_64
+        type: boolean
+        default: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      include: ${{ steps.matrix.outputs.include }}
+    steps:
+      - id: matrix
+        shell: bash
+        run: |
+          include='[]'
+          add() {
+            include=$(jq -c --argjson item "$1" '. += [$item]' <<<"$include")
+          }
+          if [ "${{ inputs.windows }}" = "true" ]; then
+            add '{"name":"windows-debug","runner":"windows-latest","platform":"windows","arch":"x86_64","target":"template_debug"}'
+            add '{"name":"windows-release","runner":"windows-latest","platform":"windows","arch":"x86_64","target":"template_release"}'
+          fi
+          if [ "${{ inputs.macos }}" = "true" ]; then
+            add '{"name":"macos-debug","runner":"macos-latest","platform":"macos","arch":"universal","target":"template_debug"}'
+            add '{"name":"macos-release","runner":"macos-latest","platform":"macos","arch":"universal","target":"template_release"}'
+          fi
+          if [ "${{ inputs.linux }}" = "true" ]; then
+            add '{"name":"linux-debug","runner":"ubuntu-latest","platform":"linux","arch":"x86_64","target":"template_debug"}'
+            add '{"name":"linux-release","runner":"ubuntu-latest","platform":"linux","arch":"x86_64","target":"template_release"}'
+          fi
+          if [ "$include" = "[]" ]; then
+            echo "Select at least one platform." >&2
+            exit 1
+          fi
+          echo "include=$include" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: prepare
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.prepare.outputs.include) }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/checkout@v7
+        with:
+          repository: MizunagiKB/gd_cubism
+          ref: ${{ inputs.ref }}
+          path: src
+          submodules: recursive
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - if: matrix.platform == 'windows'
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - run: python -m pip install "scons==4.7"
+
+      - name: Extract SDK
+        shell: bash
+        run: python -m zipfile -e thirdparty/CubismSdkForNative-5-r.5.zip src/thirdparty
+
+      - name: Build
+        working-directory: src
+        shell: bash
+        run: scons platform=${{ matrix.platform }} arch=${{ matrix.arch }} target=${{ matrix.target }} GDCUBISM_DYLIB=1 -j2
+
+      - name: Stage addon files
+        working-directory: src
+        shell: bash
+        run: |
+          stage="${GITHUB_WORKSPACE}/dist/addons/gd_cubism"
+          mkdir -p "$stage"
+          cp demo/addons/gd_cubism/gd_cubism.gdextension "$stage/"
+          find demo/addons/gd_cubism/bin -name 'libgd_cubism*' -type f | while read -r f; do
+            rel="${f#demo/addons/gd_cubism/}"
+            mkdir -p "$stage/$(dirname "$rel")"
+            cp "$f" "$stage/$rel"
+          done
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.name }}
+          path: dist/
+
+  package:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: MizunagiKB/gd_cubism
+          ref: ${{ inputs.ref }}
+
+      - uses: actions/download-artifact@v8
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Assemble zip
+        shell: bash
+        run: |
+          dest=release/addons/gd_cubism
+          mkdir -p "$dest"
+          cp -a demo/addons/gd_cubism/res demo/addons/gd_cubism/cs "$dest/"
+          cp artifacts/addons/gd_cubism/gd_cubism.gdextension "$dest/"
+          cp -a artifacts/addons/gd_cubism/bin "$dest/"
+          mkdir -p "$dest/doc/ja" "$dest/doc/en"
+          cp docs-src/modules/ROOT/pages/ja/install.adoc "$dest/doc/ja/"
+          cp docs-src/modules/ROOT/pages/ja/license.adoc "$dest/doc/ja/"
+          cp docs-src/modules/ROOT/pages/en/install.adoc "$dest/doc/en/"
+          cp docs-src/modules/ROOT/pages/en/license.adoc "$dest/doc/en/"
+          cd release && zip -r ../gdcubism.zip addons
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: gdcubism
+          path: gdcubism.zip
+----
+
+This workflow checks out and builds `MizunagiKB/gd_cubism`. It does not download Cubism SDK for Native.
+
+After creating the files, push them to the build repository. Replace `YOUR_ACCOUNT` and `YOUR_PRIVATE_REPO` with the account and repository names you created.
+
+[source, bash]
+----
+git clone https://github.com/YOUR_ACCOUNT/YOUR_PRIVATE_REPO.git
+cd YOUR_PRIVATE_REPO
+git add .github/workflows/build.yaml
+git add thirdparty/CubismSdkForNative-5-r.5.zip
+git commit -m "Add build workflow and Cubism SDK for Native"
+git push
+----
+
+
+=== Running the GitHub Actions Workflow
+
+Enable GitHub Actions in the build repository, and then run the workflow from the Actions tab.
+
+When starting the workflow, you can specify the GDCubism ref to build. Enter a branch name or tag. If no value is specified, the workflow uses `main`.
+
+Select the target platforms using the following checkboxes. By default, Windows is selected, while macOS and Linux are not selected.
+
+* Windows x86_64
+* macOS universal
+* Linux x86_64
+
+After the build completes, GitHub Actions stores a debug and release artifact for each selected platform:
+
+* `windows-debug`
+* `windows-release`
+* `macos-debug`
+* `macos-release`
+* `linux-debug`
+* `linux-release`
+
+Each artifact contains an `addons/gd_cubism/` directory. This directory contains `gd_cubism.gdextension` and the selected platform's `libgd_cubism` library under `bin`.
+
+GitHub Actions also stores a combined artifact named `gdcubism`. This artifact contains `gdcubism.zip`, which extracts to `addons/gd_cubism/`. In addition to the libraries for the selected platforms and `gd_cubism.gdextension`, the archive contains the `res` and `cs` directories and the installation and licensing documentation.
+
+Artifacts are retained for a limited period. Download any required files before they expire.
+
+
+=== Deleting the Private Repository
+
+After saving the build artifacts locally, delete the build repository if you no longer require it. Do not change the visibility of a repository containing the SDK ZIP archive to public.
+
+
+== Using the Build Artifacts
+
+To use the build, extract `gdcubism.zip`. For instructions on placing the included `addons` directory and the Cubism Core library, see xref:en/install.adoc[Installing GDCubism].

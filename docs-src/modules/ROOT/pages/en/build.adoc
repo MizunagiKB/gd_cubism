@@ -21,6 +21,9 @@ xref:ja/build.adoc[Japanese] / xref:en/build.adoc[English]
 
 
 == How to build
+
+For instructions on building in a private repository with GitHub Actions, see xref:en/build_github_workflow.adoc[Building with GitHub Actions].
+
 === Get source code
 
 First, please clone gd_cubism using git.
@@ -48,7 +51,7 @@ Please extract the downloaded files so that they follow the folder structure bel
 [source, console]
 ----
 ./thirdparty
-└── CubismSdkForNative-5-r.1
+└── CubismSdkForNative-5-r.5
      ├── CHANGELOG.md
      ├── Core
      │   ├── CHANGELOG.md
@@ -63,6 +66,8 @@ Please extract the downloaded files so that they follow the folder structure bel
      │   ├── CHANGELOG.md
      │   ├── CMakeLists.txt
      │   ├── LICENSE.md
+     │   ├── NOTICE.ja.md
+     │   ├── NOTICE.md
      │   ├── README.ja.md
      │   ├── README.md
      │   ├── TRANSLATION.md
@@ -73,9 +78,9 @@ Please extract the downloaded files so that they follow the folder structure bel
      ├── README.ja.md
      ├── README.md
      ├── Samples
-     │   ├── Cocos2d-x
-     │   ├── D3D11
+     │   ├── Common
      │   ├── D3D9
+     │   ├── D3D11
      │   ├── Metal
      │   ├── OpenGL
      │   ├── Resources
@@ -230,7 +235,7 @@ If you want to build as a universal binary, you need to create link files as fol
 
 [source, bash]
 ----
-pushd thirdparty/CubismSdkForNative-5-r.1/Core/lib/macos
+pushd thirdparty/CubismSdkForNative-5-r.5/Core/lib/macos
 mkdir universal
 lipo -create arm64/libLive2DCubismCore.a x86_64/libLive2DCubismCore.a -output universal/libLive2DCubismCore.a
 popd

@@ -7,7 +7,7 @@ using Godot;
 #pragma warning disable CA1050
 
 
-public partial class GDCubismValueAbsCS : GodotObject
+public partial class GDCubismValueAbsCS
 {
     private static readonly StringName NativeName = "GDCubismValueAbs";
 
@@ -15,7 +15,7 @@ public partial class GDCubismValueAbsCS : GodotObject
 
     public GDCubismValueAbsCS()
     {
-        this.InternalObject = (SubViewport)Godot.ClassDB.Instantiate(NativeName);
+        this.InternalObject = Godot.ClassDB.Instantiate(NativeName).As<GodotObject>();
     }
 
     public GDCubismValueAbsCS(GodotObject o)

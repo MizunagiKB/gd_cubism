@@ -6,7 +6,7 @@ using Godot;
 #pragma warning disable CA1050
 
 
-public partial class GDCubismEffectCS : Node
+public partial class GDCubismEffectCS
 {
     private static readonly StringName NativeName = "GDCubismEffect";
 
@@ -14,7 +14,7 @@ public partial class GDCubismEffectCS : Node
 
     public GDCubismEffectCS()
     {
-        this.InternalObject = (SubViewport)Godot.ClassDB.Instantiate(NativeName);
+        this.InternalObject = Godot.ClassDB.Instantiate(NativeName).As<Node>();
     }
 
     public GDCubismEffectCS(Node o)

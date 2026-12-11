@@ -10,6 +10,12 @@ uniform vec4 color_multiply : source_color;
 uniform vec4 channel : source_color;
 uniform sampler2D tex_main : filter_linear_mipmap;
 
+// Cubism SDK blend types for this drawable. Integer values match Live2DCubismCore.h
+// (csmColorBlendType and csmAlphaBlendType). Built-in shaders ignore them.
+// Read these in a replacement shader to implement modes such as Screen.
+uniform int color_blend_type;
+uniform int alpha_blend_type;
+
 varying vec4 modulate;
 
 void vertex() {

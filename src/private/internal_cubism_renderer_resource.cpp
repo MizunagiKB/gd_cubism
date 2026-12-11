@@ -60,60 +60,62 @@ void InternalCubismRendererResource::clear() {
 }
 
 MeshInstance2D *InternalCubismRendererResource::request_mesh_instance() {
-	ArrayMesh *mesh = memnew(ArrayMesh);
+	Ref<ArrayMesh> mesh = memnew(ArrayMesh);
 	MeshInstance2D *node = memnew(MeshInstance2D);
 	node->set_mesh(mesh);
 	return node;
 }
 
-ShaderMaterial *InternalCubismRendererResource::request_shader_material(const Csm::CubismModel *model, const Csm::csmInt32 index) {
-	ShaderMaterial *mat = memnew(ShaderMaterial);
+Ref<ShaderMaterial> InternalCubismRendererResource::request_shader_material(const Csm::CubismModel *model, const Csm::csmInt32 index) {
+	Ref<ShaderMaterial> mat = memnew(ShaderMaterial);
+
+	const Csm::csmBlendMode blend_mode_type = model->GetDrawableBlendModeType(index);
+	const Csm::csmInt32 color_blend_type = blend_mode_type.GetColorBlendType();
+	const Csm::csmInt32 alpha_blend_type = blend_mode_type.GetAlphaBlendType();
 
 	GDCubismShader e = GD_CUBISM_SHADER_NORM_MIX;
-	if (model->GetDrawableMaskCounts()[index] == 0) {
-		switch (model->GetDrawableBlendMode(index)) {
-			case CubismRenderer::CubismBlendMode_Additive:
-				e = GD_CUBISM_SHADER_NORM_ADD;
-				break;
-			case CubismRenderer::CubismBlendMode_Normal:
-				e = GD_CUBISM_SHADER_NORM_MIX;
-				break;
-			case CubismRenderer::CubismBlendMode_Multiplicative:
-				e = GD_CUBISM_SHADER_NORM_MUL;
-				break;
-			default:
-				e = GD_CUBISM_SHADER_NORM_MIX;
-				break;
-		}
-	} else if (model->GetDrawableInvertedMask(index) == false) {
-		switch (model->GetDrawableBlendMode(index)) {
-			case CubismRenderer::CubismBlendMode_Additive:
-				e = GD_CUBISM_SHADER_MASK_ADD;
-				break;
-			case CubismRenderer::CubismBlendMode_Normal:
-				e = GD_CUBISM_SHADER_MASK_MIX;
-				break;
-			case CubismRenderer::CubismBlendMode_Multiplicative:
-				e = GD_CUBISM_SHADER_MASK_MUL;
-				break;
-			default:
-				e = GD_CUBISM_SHADER_MASK_MIX;
-				break;
-		}
-	} else {
-		switch (model->GetDrawableBlendMode(index)) {
-			case CubismRenderer::CubismBlendMode_Additive:
-				e = GD_CUBISM_SHADER_MASK_ADD_INV;
-				break;
-			case CubismRenderer::CubismBlendMode_Normal:
-				e = GD_CUBISM_SHADER_MASK_MIX_INV;
-				break;
-			case CubismRenderer::CubismBlendMode_Multiplicative:
-				e = GD_CUBISM_SHADER_MASK_MUL_INV;
-				break;
-			default:
-				e = GD_CUBISM_SHADER_MASK_MIX_INV;
-				break;
+	switch (color_blend_type) {
+		case Live2D::Cubism::Core::csmColorBlendType_Normal: {
+			e = GD_CUBISM_SHADER_NORM_MIX;
+		} break;
+
+		case Live2D::Cubism::Core::csmColorBlendType_Add:
+		case Live2D::Cubism::Core::csmColorBlendType_AddCompatible: {
+			e = GD_CUBISM_SHADER_NORM_ADD;
+		} break;
+
+		case Live2D::Cubism::Core::csmColorBlendType_Multiply:
+		case Live2D::Cubism::Core::csmColorBlendType_MultiplyCompatible: {
+			e = GD_CUBISM_SHADER_NORM_MUL;
+		} break;
+
+		case Live2D::Cubism::Core::csmColorBlendType_AddGlow:
+		case Live2D::Cubism::Core::csmColorBlendType_Darken:
+		case Live2D::Cubism::Core::csmColorBlendType_ColorBurn:
+		case Live2D::Cubism::Core::csmColorBlendType_LinearBurn:
+		case Live2D::Cubism::Core::csmColorBlendType_Lighten:
+		case Live2D::Cubism::Core::csmColorBlendType_Screen:
+		case Live2D::Cubism::Core::csmColorBlendType_ColorDodge:
+		case Live2D::Cubism::Core::csmColorBlendType_Overlay:
+		case Live2D::Cubism::Core::csmColorBlendType_SoftLight:
+		case Live2D::Cubism::Core::csmColorBlendType_HardLight:
+		case Live2D::Cubism::Core::csmColorBlendType_LinearLight:
+		case Live2D::Cubism::Core::csmColorBlendType_Hue:
+		case Live2D::Cubism::Core::csmColorBlendType_Color:
+		default: {
+			// No shader for these modes yet. They render as normal mix.
+			e = GD_CUBISM_SHADER_NORM_MIX;
+		} break;
+	}
+
+	if (model->GetDrawableMaskCounts()[index] > 0) {
+		const bool inverted = model->GetDrawableInvertedMask(index);
+		if (e == GD_CUBISM_SHADER_NORM_ADD) {
+			e = inverted ? GD_CUBISM_SHADER_MASK_ADD_INV : GD_CUBISM_SHADER_MASK_ADD;
+		} else if (e == GD_CUBISM_SHADER_NORM_MUL) {
+			e = inverted ? GD_CUBISM_SHADER_MASK_MUL_INV : GD_CUBISM_SHADER_MASK_MUL;
+		} else {
+			e = inverted ? GD_CUBISM_SHADER_MASK_MIX_INV : GD_CUBISM_SHADER_MASK_MIX;
 		}
 	}
 
@@ -125,12 +127,14 @@ ShaderMaterial *InternalCubismRendererResource::request_shader_material(const Cs
 	mat->set_shader(shader);
 	mat->set_shader_parameter("channel", Vector4(0.0, 0.0, 0.0, 1.0));
 	mat->set_shader_parameter("tex_main", this->ary_texture[model->GetDrawableTextureIndex(index)]);
+	mat->set_shader_parameter("color_blend_type", color_blend_type);
+	mat->set_shader_parameter("alpha_blend_type", alpha_blend_type);
 
 	return mat;
 }
 
-ShaderMaterial *InternalCubismRendererResource::request_mask_material() {
-	ShaderMaterial *mat = memnew(ShaderMaterial);
+Ref<ShaderMaterial> InternalCubismRendererResource::request_mask_material() {
+	Ref<ShaderMaterial> mat = memnew(ShaderMaterial);
 
 	Ref<Shader> shader = this->_owner_viewport->get_shader(GD_CUBISM_SHADER_MASK);
 	if (shader.is_null()) {
